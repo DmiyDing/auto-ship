@@ -231,7 +231,7 @@ test('checkpoint supports review + complete and recoverable env pause via CLI', 
 
 test('doctor detects linked git worktree external git-common-dir and emits --add-dir guidance', () => {
   const mainRepo = makeTaskRepo();
-  const wtParent = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'auto-ship-wt-parent-')));
+  const wtParent = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'auto-ship-wt-parent-')));
   const worktreeDir = path.join(wtParent, 'linked-wt');
   try {
     gitRun(mainRepo.dir, ['worktree', 'add', '-b', 'wt-branch', worktreeDir]);

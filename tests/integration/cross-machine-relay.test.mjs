@@ -23,7 +23,7 @@ function spawnImport(bundleFile, cwd, session) {
 
 test('Cross-machine E2E: relay export on Machine A -> digest check, race lock, and delivery on Machine B', async () => {
   const repoA = createTempGitRepo('auto-ship-mac-a-');
-  const tmpB = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'auto-ship-mac-b-')));
+  const tmpB = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'auto-ship-mac-b-')));
   const repoBDir = path.join(tmpB, 'checkout-b');
   const bundleFile = path.join(tmpB, 'relay-bundle.json');
   try {

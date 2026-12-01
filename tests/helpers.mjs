@@ -23,7 +23,7 @@ export function gitRun(cwd, args) {
 }
 
 export function createTempGitRepo(prefix = 'auto-ship-test-') {
-  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
+  const dir = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
   gitRun(dir, ['init', '-b', 'main']);
   gitRun(dir, ['config', 'user.name', 'Test Engineer']);
   gitRun(dir, ['config', 'user.email', 'test@example.com']);

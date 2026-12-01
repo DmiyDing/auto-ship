@@ -3,6 +3,20 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { probeHostExecution } from './probe.mjs';
 
+// Git may return CRLF and Windows 8.3 aliases. Resolve through the native API
+// before comparing identities; do not trim meaningful spaces in file names.
+export function canonicalPath(p) {
+  return fs.realpathSync.native(p.replace(/\r?\n$/, '')).replace(/\r?\n$/, '');
+}
+
+export function sameCanonicalPath(a, b) {
+  const left = canonicalPath(a);
+  const right = canonicalPath(b);
+  return process.platform === 'win32'
+    ? left.toLowerCase() === right.toLowerCase()
+    : left === right;
+}
+
 function cleanGitEnv() {
   const env = Object.fromEntries(
     Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')),
@@ -39,7 +53,7 @@ export function isWithin(root, candidate) {
 function localFile(root, relative, warnings) {
   const candidate = path.join(root, relative);
   try {
-    const resolved = fs.realpathSync(candidate);
+    const resolved = canonicalPath(candidate);
     if (!isWithin(root, resolved)) {
       warnings.push(`Skipped ${relative}: symlink resolves outside its checkout.`);
       return null;
@@ -95,11 +109,11 @@ function parseStatusSummary(text) {
 // Read-only workspace inspection. Never searches for or auto-selects historical
 // task checkpoints so a fresh task cannot be hijacked.
 export function inspectWorkspace(directory = process.cwd(), { probeOptions } = {}) {
-  const cwd = fs.realpathSync(directory);
+  const cwd = canonicalPath(directory);
   if (!fs.statSync(cwd).isDirectory()) throw new Error('Workspace must be a directory.');
   const warnings = [];
   const top = git(cwd, ['rev-parse', '--show-toplevel']);
-  const root = top.ok ? fs.realpathSync(top.text.replace(/\n$/, '')) : cwd;
+  const root = top.ok ? canonicalPath(top.text) : cwd;
   if (!isWithin(root, cwd)) throw new Error('Git root is not an ancestor of the workspace directory.');
 
   const hostProbe = probeHostExecution(probeOptions);
@@ -122,10 +136,10 @@ export function inspectWorkspace(directory = process.cwd(), { probeOptions } = {
   };
 
   const directories = [root];
-  if (top.ok && cwd !== root) {
+  if (top.ok && !sameCanonicalPath(cwd, root)) {
     let current = cwd;
     const nested = [];
-    while (current !== root) {
+    while (!sameCanonicalPath(current, root)) {
       nested.unshift(current);
       current = path.dirname(current);
     }

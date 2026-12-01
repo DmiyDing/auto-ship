@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { assessBrief, formatBriefMarkdown } from '../src/brief.mjs';
@@ -33,6 +35,7 @@ function usage() {
     'Usage: auto-ship <group> <action> [args] [options]',
     '',
     'Groups:',
+    '  install <codex|claude-code|cursor|grok-build|antigravity> [adapter flags]',
     '  startup [--cwd <dir>] [--policy <path>] [--request <text>] [--gate <gate>] [--check-cmd <cmd>] [--skip-shell-timing]',
     '  status <abs-state.json> [--tail <N>]',
     '  Notification-capable mutations accept --no-notify (best effort macOS desktop notifications).',
@@ -66,6 +69,18 @@ async function main() {
   }
 
   const [group, action, ...rest] = argv;
+
+  if (group === 'install') {
+    const hosts = { codex: 'codex', 'claude-code': 'claude-code', cursor: 'cursor', 'grok-build': 'cursor', antigravity: 'antigravity' };
+    requireThat(Object.hasOwn(hosts, action ?? ''), 'Usage: auto-ship install <codex|claude-code|cursor|grok-build|antigravity> [adapter flags]');
+    const installer = fileURLToPath(new URL(`../../adapters/${hosts[action]}/install.mjs`, import.meta.url));
+    requireThat(fs.existsSync(installer), 'Installer assets are unavailable in this skill runtime. Use npx auto-ship install <host> instead.');
+    const flags = action === 'grok-build' ? ['--mode', 'grok-build', ...rest] : rest;
+    const child = spawnSync(process.execPath, [installer, ...flags], { stdio: 'inherit' });
+    if (child.error) throw child.error;
+    process.exitCode = child.status ?? 1;
+    return;
+  }
 
   if (group === 'status') {
     const { values, positionals } = parseArgs({

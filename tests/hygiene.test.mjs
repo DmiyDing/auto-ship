@@ -36,7 +36,7 @@ test('Hygiene: zero private project names or local machine absolute paths leaked
   const violations = [];
   for (const file of files) {
     const rel = path.relative(REPO_ROOT, file);
-    let content = fs.readFileSync(file, 'utf8');
+    let content = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
     // Only the exact public attribution at EOF in these two docs is allowed.
     // Keep all other occurrences, private repository names and local paths scanned.
     const brand = ['Boto', 'gether'].join('');

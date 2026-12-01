@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { probeHostExecution } from './probe.mjs';
-import { git, isWithin } from './workspace.mjs';
+import { canonicalPath, git, isWithin } from './workspace.mjs';
 
 export const MIN_NODE_MAJOR = 20;
 export const MIN_NODE_MINOR = 11;
@@ -174,9 +174,9 @@ export function runDoctor({
   gitRunner = git,
 } = {}) {
   const started = performance.now();
-  const realCwd = fs.realpathSync(cwd);
+  const realCwd = canonicalPath(cwd);
   const top = gitRunner(realCwd, ['rev-parse', '--show-toplevel']);
-  const repoRoot = top.ok ? fs.realpathSync(top.text.replace(/\n$/, '')) : realCwd;
+  const repoRoot = top.ok ? canonicalPath(top.text) : realCwd;
 
   const checks = [];
   const apple = deep ? detectAppleSilicon(platform) : {};
@@ -392,7 +392,7 @@ export function runDoctor({
         fix: 'Verify Git installation and repository metadata integrity.',
       });
     } else {
-      const resolvedCommon = fs.realpathSync(absCommon);
+      const resolvedCommon = canonicalPath(absCommon);
       const externalGitDir = !isWithin(repoRoot, resolvedCommon);
       if (externalGitDir) {
         checks.push({

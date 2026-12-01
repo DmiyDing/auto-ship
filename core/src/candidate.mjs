@@ -4,7 +4,7 @@ import path from 'node:path';
 import { DEFAULT_POLICY, GIT_OID_PATTERN } from './defaults.mjs';
 import { requireThat } from './json.mjs';
 import { normalizeRelativeDir } from './policy.mjs';
-import { git } from './workspace.mjs';
+import { canonicalPath, sameCanonicalPath, git } from './workspace.mjs';
 
 function isExcludedPath(relPosix, excludePrefixes) {
   for (const prefix of excludePrefixes) {
@@ -38,11 +38,11 @@ function parsePorcelainStatus(text) {
 // `digest` immediately, while writing checkpoint files inside `stateDir` never
 // invalidates the code candidate.
 export function computeCandidate(checkout, { stateDir = DEFAULT_POLICY.stateDir, extraExcludes = [] } = {}) {
-  const root = fs.realpathSync(checkout);
+  const root = canonicalPath(checkout);
   const top = git(root, ['rev-parse', '--show-toplevel']);
   requireThat(top.ok, 'Candidate inspection requires a valid Git repository.');
-  const repoRoot = fs.realpathSync(top.text.replace(/\n$/, ''));
-  requireThat(repoRoot === root, 'Candidate checkout must be the Git worktree root.');
+  const repoRoot = canonicalPath(top.text);
+  requireThat(sameCanonicalPath(repoRoot, root), 'Candidate checkout must be the Git worktree root.');
 
   const headRes = git(root, ['rev-parse', '--verify', 'HEAD']);
   requireThat(headRes.ok, 'Repository HEAD is unavailable; commit an initial baseline first.');

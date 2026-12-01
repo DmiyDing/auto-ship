@@ -108,7 +108,7 @@ test('relay export enforces <=3KB zero-source bundle without source checkout pat
 
 test('relay import detects residual legacy state.json in foreign dot-directories and prompts instead of mixing', () => {
   const repoA = createTempGitRepo('auto-ship-legacy-a-');
-  const cloneParent = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'auto-ship-legacy-b-')));
+  const cloneParent = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'auto-ship-legacy-b-')));
   const repoBDir = path.join(cloneParent, 'machine-b');
   try {
     gitRun(cloneParent, ['clone', repoA.dir, repoBDir]);

@@ -16,7 +16,7 @@ function init(repo, draft = false) {
 }
 test('Claude hooks allow non-repositories, taskless repos and unrelated sessions; block draft on both events', () => {
   const repo = createTempGitRepo();
-  const plain = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'plain-hook-')));
+  const plain = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'plain-hook-')));
   try {
     assert.equal(hook('pre-tool-use', plain).status, 0);
     assert.equal(hook('stop', repo.dir).status, 0);
@@ -44,7 +44,7 @@ test('Claude hooks block unknown effects and allow reconciled tasks and other ch
   } finally { repo.cleanup(); other.cleanup(); }
 });
 test('Claude installer dry-run, L1/L3 capability, settings merge, force and standalone runtime', () => {
-  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'claude-install-')));
+  const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'claude-install-')));
   const targetDir = path.join(root, 'skills/auto-ship');
   try {
     fs.mkdirSync(path.join(root, 'skills/other'), { recursive: true });
@@ -94,7 +94,7 @@ test('Claude installer dry-run, L1/L3 capability, settings merge, force and stan
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 test('Claude installer refuses symlink targets even with force', () => {
-  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'claude-link-')));
+  const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'claude-link-')));
   try {
     fs.mkdirSync(path.join(root, 'other'));
     fs.symlinkSync(path.join(root, 'other'), path.join(root, 'auto-ship'));

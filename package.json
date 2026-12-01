@@ -1,6 +1,6 @@
 {
   "name": "auto-ship",
-  "version": "0.2.0-beta.1",
+  "version": "0.2.0-beta.2",
   "description": "Host-agnostic engineering delivery, digest-bound verification, and cross-session / cross-AI relay protocol for coding agents.",
   "license": "MIT",
   "type": "module",
@@ -22,6 +22,7 @@
     "adapters/",
     "docs/",
     "examples/",
+    "assets/brand/",
     "README.md",
     "SETUP.md",
     "CONTRIBUTING.md",

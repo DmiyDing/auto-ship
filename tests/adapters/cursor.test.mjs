@@ -8,7 +8,7 @@ import { installCursorSkill } from '../../adapters/cursor/install.mjs';
 import { REPO_ROOT } from '../helpers.mjs';
 for (const mode of ['cursor', 'grok-build', 'both']) {
   test(`Cursor/Grok installer ${mode} creates native rules, isolated runtime and preserves siblings`, () => {
-    const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'cursor-install-')));
+    const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'cursor-install-')));
     try {
       fs.mkdirSync(path.join(root, '.cursor/rules'), { recursive: true });
       fs.writeFileSync(path.join(root, '.cursor/rules/other.mdc'), 'sentinel');
@@ -33,7 +33,7 @@ for (const mode of ['cursor', 'grok-build', 'both']) {
   });
 }
 test('Cursor installer preflights all rules and rejects symlink parents without partial writes', () => {
-  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'cursor-safe-')));
+  const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'cursor-safe-')));
   try {
     fs.mkdirSync(path.join(root, '.grok/rules'), { recursive: true });
     fs.writeFileSync(path.join(root, '.grok/rules/auto-ship.md'), 'existing');
@@ -47,6 +47,7 @@ test('Cursor installer preflights all rules and rejects symlink parents without 
 test('New adapter skills preserve alpha.6 startup, review and banner discipline', () => {
   for (const adapter of ['claude-code', 'cursor']) {
     const skill = fs.readFileSync(path.join(REPO_ROOT, 'adapters', adapter, 'SKILL.md'), 'utf8');
-    for (const pattern of [/^---\nname: auto-ship/, /startup --cwd/, /checkpoint/, /light.*standard/, /NEVER re-run already-passed/, /non-blocking P3/, /reviewerRequests/, /displayBanner/, /check-resume/]) assert.match(skill, pattern);
+    for (const eol of ['\n', '\r\n']) assert.match(skill.replace(/\r?\n/g, eol), /^---\r?\nname: auto-ship/);
+    for (const pattern of [/^---\r?\nname: auto-ship/, /startup --cwd/, /checkpoint/, /light.*standard/, /NEVER re-run already-passed/, /non-blocking P3/, /reviewerRequests/, /displayBanner/, /check-resume/]) assert.match(skill, pattern);
   }
 });

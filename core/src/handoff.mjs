@@ -7,7 +7,7 @@ import { parseUniqueJSON, isNonNegativeInt, requireThat } from './json.mjs';
 import { readResumePack } from './pack.mjs';
 import { compactStateSummary, readTaskState, updateState, withStateLock } from './state.mjs';
 import { appendTimeline } from './timeline.mjs';
-import { isWithin } from './workspace.mjs';
+import { canonicalPath, sameCanonicalPath, isWithin } from './workspace.mjs';
 
 function readRecord(file) {
   try {
@@ -57,9 +57,9 @@ function inspectCheckpoint(statePath) {
   const state = readTaskState(statePath);
   const packBytes = readResumePack(directory);
 
-  const checkout = fs.realpathSync(state.checkout);
+  const checkout = canonicalPath(state.checkout);
   requireThat(
-    isWithin(checkout, directory) && directory !== checkout,
+    isWithin(checkout, directory) && !sameCanonicalPath(directory, checkout),
     'The task state directory must reside strictly inside the recorded checkout.',
   );
 
@@ -97,7 +97,7 @@ export function handoff(command, statePath, options = {}) {
     typeof statePath === 'string' && path.isAbsolute(statePath) && path.basename(statePath) === 'state.json',
     'Supply the absolute path to state.json.',
   );
-  const canonicalDir = fs.realpathSync(path.dirname(statePath));
+  const canonicalDir = canonicalPath(path.dirname(statePath));
   const canonicalStatePath = path.join(canonicalDir, 'state.json');
 
   if (command === 'prepare') {

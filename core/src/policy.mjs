@@ -11,7 +11,7 @@ import {
   parseUniqueJSON,
   requireThat,
 } from './json.mjs';
-import { git } from './workspace.mjs';
+import { canonicalPath, git } from './workspace.mjs';
 
 export function normalizeRelativeDir(dir, label = 'stateDir') {
   requireThat(isNonEmptyText(dir), `${label} must be a non-empty relative path.`);
@@ -209,9 +209,9 @@ export function validatePolicy(raw) {
 }
 
 export function resolvePolicy(cwd = process.cwd(), { policyPath } = {}) {
-  const realCwd = fs.realpathSync(cwd);
+  const realCwd = canonicalPath(cwd);
   const top = git(realCwd, ['rev-parse', '--show-toplevel']);
-  const repoRoot = top.ok ? fs.realpathSync(top.text.replace(/\n$/, '')) : realCwd;
+  const repoRoot = top.ok ? canonicalPath(top.text) : realCwd;
 
   const candidates = policyPath
     ? [path.resolve(realCwd, policyPath)]
@@ -227,7 +227,7 @@ export function resolvePolicy(cwd = process.cwd(), { policyPath } = {}) {
     requireThat(isPlainObject(parsed), 'Policy file must contain a JSON object.');
     return {
       source: 'file',
-      policyPath: fs.realpathSync(candidate),
+      policyPath: canonicalPath(candidate),
       repoRoot,
       policy: validatePolicy(parsed),
     };

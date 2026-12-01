@@ -1,3 +1,4 @@
+import { canonicalPath, sameCanonicalPath } from './workspace.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { validateBrief } from './brief.mjs';
@@ -41,7 +42,7 @@ function resolvePathWithUncreatedTail(targetPath) {
     tail.unshift(path.basename(cursor));
     cursor = parent;
   }
-  const base = fs.existsSync(cursor) ? fs.realpathSync(cursor) : cursor;
+  const base = fs.existsSync(cursor) ? canonicalPath(cursor) : cursor;
   return tail.length > 0 ? path.join(base, ...tail) : base;
 }
 
@@ -52,7 +53,7 @@ export function assertCanonicalStatePath(statePath, checkout, stateDir) {
     typeof statePath === 'string' && path.isAbsolute(statePath) && path.basename(statePath) === 'state.json',
     'state.json path must be an absolute path ending with state.json.',
   );
-  const canonicalCheckout = fs.realpathSync(checkout);
+  const canonicalCheckout = canonicalPath(checkout);
   const normalizedStateDir = normalizeRelativeDir(stateDir, 'stateDir');
   const expectedBase = path.join(canonicalCheckout, ...normalizedStateDir.split('/'));
   const resolvedState = resolvePathWithUncreatedTail(statePath);
@@ -378,7 +379,7 @@ export function initialState(data) {
     'init payload',
   );
   requireThat(isNonEmptyText(data.checkout), 'init requires checkout path.');
-  const checkout = fs.realpathSync(data.checkout);
+  const checkout = canonicalPath(data.checkout);
   const resolvedPolicy = resolvePolicy(checkout).policy;
   const policyStateDir = resolvedPolicy.stateDir;
   const policyBudgets = resolvedPolicy.budgets;
@@ -481,7 +482,7 @@ export function resumeEligibility(
   }
   let sameCheckout = false;
   try {
-    sameCheckout = fs.realpathSync(checkout) === fs.realpathSync(state.checkout);
+    sameCheckout = sameCanonicalPath(checkout, state.checkout);
   } catch {
     sameCheckout = false;
   }
@@ -882,7 +883,7 @@ function writeAtomic(file, state) {
 export function updateState(file, command, data, expectedRevision, { verifyLiveCandidate = true } = {}) {
   if (command === 'init') {
     requireThat(isPlainObject(data) && isNonEmptyText(data.checkout), 'init requires checkout path.');
-    const checkout = fs.realpathSync(data.checkout);
+    const checkout = canonicalPath(data.checkout);
     const policyStateDir = resolvePolicy(checkout).policy.stateDir;
     const stateDir = normalizeRelativeDir(data.stateDir ?? policyStateDir, 'stateDir');
     requireThat(
