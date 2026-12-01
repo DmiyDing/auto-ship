@@ -20,7 +20,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - Resolve Git checkout identities through native real paths, normalize CRLF output, and compare Windows paths case-insensitively across workspace, candidate, policy, state, handoff and Claude hooks.
-- Accept CRLF skill frontmatter in adapter tests.
+- Accept CRLF skill frontmatter and public attribution in hygiene tests.
+- Open atomic-write staging files with writable handles before fsync so Windows preserves the same flush guarantees.
 
 ## [0.2.0-beta.1] - 2026-12-01
 

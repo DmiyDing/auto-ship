@@ -30,7 +30,7 @@ test('canonical paths use native resolution and accept Git LF / CRLF without tri
 test('Windows 8.3 and case aliases identify the same candidate, policy and nested workspace', { skip: process.platform !== 'win32' }, () => {
   const repo = createTempGitRepo('auto-ship-long-directory-');
   try {
-    const short = execFileSync('cmd.exe', ['/d', '/c', `for %I in ("${repo.dir}") do @echo %~sI`], { encoding: 'utf8' }).replace(/\r?\n$/, '');
+    const short = execFileSync('cmd.exe', ['/d', '/c', `for %I in ("${repo.dir}") do @echo %~sI`], { encoding: 'utf8', windowsVerbatimArguments: true }).replace(/\r?\n$/, '');
     assert.equal(canonicalPath(short), canonicalPath(repo.dir));
     assert.equal(sameCanonicalPath(short.toUpperCase(), repo.dir.toLowerCase()), true);
     assert.deepEqual(computeCandidate(short), computeCandidate(repo.dir));

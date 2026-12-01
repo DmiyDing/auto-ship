@@ -868,7 +868,7 @@ function writeAtomic(file, state) {
   try {
     const tmp = path.join(tempDir, 'state.json');
     fs.writeFileSync(tmp, JSON.stringify(validateState(state), null, 2) + '\n', { mode: 0o600 });
-    const fd = fs.openSync(tmp, 'r');
+    const fd = fs.openSync(tmp, 'r+');
     try {
       fs.fsyncSync(fd);
     } finally {

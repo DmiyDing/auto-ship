@@ -29,7 +29,7 @@ function createRecordAtomic(file, value) {
   try {
     const source = path.join(tempDir, 'record.json');
     fs.writeFileSync(source, JSON.stringify(value, null, 2) + '\n', { mode: 0o600 });
-    const fd = fs.openSync(source, 'r');
+    const fd = fs.openSync(source, 'r+');
     try {
       fs.fsyncSync(fd);
     } finally {

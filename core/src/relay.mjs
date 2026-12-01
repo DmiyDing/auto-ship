@@ -34,7 +34,7 @@ function writeAtomicFile(destination, content) {
   try {
     const tmp = path.join(tmpDir, path.basename(destination));
     fs.writeFileSync(tmp, content, { mode: 0o600 });
-    const fd = fs.openSync(tmp, 'r');
+    const fd = fs.openSync(tmp, 'r+');
     try {
       fs.fsyncSync(fd);
     } finally {
@@ -53,7 +53,7 @@ function createRecordExclusive(destination, value) {
   try {
     const src = path.join(tmpDir, 'record.json');
     fs.writeFileSync(src, JSON.stringify(value, null, 2) + '\n', { mode: 0o600 });
-    const fd = fs.openSync(src, 'r');
+    const fd = fs.openSync(src, 'r+');
     try {
       fs.fsyncSync(fd);
     } finally {

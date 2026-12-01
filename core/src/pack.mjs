@@ -35,7 +35,7 @@ export function writeResumePack(statePath, content) {
   try {
     const tempFile = path.join(tempDir, 'resume-pack.md');
     fs.writeFileSync(tempFile, bytes, { mode: 0o600 });
-    const fd = fs.openSync(tempFile, 'r');
+    const fd = fs.openSync(tempFile, 'r+');
     try {
       fs.fsyncSync(fd);
     } finally {
