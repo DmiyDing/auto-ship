@@ -1,35 +1,56 @@
-<p align="center"><strong><a href="./README.md">简体中文</a> · English</strong></p>
+<div align="center">
+
+<p><strong><a href="./README.md">简体中文</a> · English</strong></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-en-dark.svg">
-  <img src="assets/brand/logo-en.svg" alt="auto-ship — Give AI the task. Let the protocol handle delivery." width="680">
+  <img src="assets/brand/logo-en.svg" alt="auto-ship — Give AI the task. Let the protocol handle delivery." width="520">
 </picture>
 
-[![CI](https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml/badge.svg)](https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml)
-[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Node](https://img.shields.io/badge/Node-%3E%3D20.11-339933.svg)](./package.json)
-[![npm](https://img.shields.io/npm/v/@dmiyding/auto-ship.svg)](https://www.npmjs.com/package/@dmiyding/auto-ship)
+<h3>Stop fighting scope drift, review whack-a-mole, and context amnesia</h3>
 
-Website: [autoship.dingdada.dev](https://autoship.dingdada.dev/)
+<p>
+  <a href="https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml"><img src="https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+  <a href="./package.json"><img src="https://img.shields.io/badge/Node-%3E%3D20.11-339933.svg" alt="Node >= 20.11"></a>
+  <a href="https://www.npmjs.com/package/@dmiyding/auto-ship"><img src="https://img.shields.io/npm/v/@dmiyding/auto-ship.svg" alt="npm version"></a>
+</p>
 
-## Understand it in 30 seconds
+<p>
+  <strong><a href="https://autoship.dingdada.dev/en/">🌐 Website</a></strong> &nbsp;·&nbsp;
+  <strong><a href="#-10-second-install-copy-this-prompt-to-your-ai">⚡ 10-Second Install</a></strong> &nbsp;·&nbsp;
+  <strong><a href="#-how-to-use-3-everyday-prompts">💬 Everyday Prompts</a></strong> &nbsp;·&nbsp;
+  <strong><a href="https://www.npmjs.com/package/@dmiyding/auto-ship">📦 npm</a></strong>
+</p>
 
-The frustrating part of AI coding is often scope drift, repeated reviews that burn your quota, and having to explain everything again in a new window. **auto-ship is a delivery assistant installed in your AI coding tool**, helping you manage three things:
+<p><sub>Forever free · MIT open source · Zero runtime dependencies · Built for <strong>Claude Code · Codex · Grok Build (Cursor) · Antigravity</strong></sub></p>
 
-1. **Keep requirements on track:** record the goal and acceptance criteria first; ask only 1–2 key questions when requirements are unclear.
-2. **Avoid review whack-a-mole:** use light reviews for small changes, reuse valid test receipts, and block delivery only for real functional, security, or delivery defects.
-3. **Continue across windows and AI tools:** preserve the task, changes, test evidence, and remaining budget so the next agent can verify the candidate and continue.
+</div>
 
-Requires only **Node.js >=20.11 + Git**, with zero runtime dependencies. Currently **v0.2.0-beta.3, public preview**.
+---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/overview-en-dark.svg">
-  <img src="assets/brand/overview-en.svg" alt="auto-ship: requirements, snapshot-bound verification, and cross-AI handoff" width="100%">
-</picture>
+## 💡 Understand it in 30 seconds
 
-## Copy this installation prompt to your AI
+The most frustrating parts of AI coding aren't writing code—they're **unintended edits from vague prompts, endless review loops burning your quota, and starting over when context fills up**.
 
-Send this entire block to Claude Code, Codex, Grok Build (Cursor), or Antigravity:
+**`auto-ship` is a zero-dependency local delivery protocol** (Node.js >=20.11 + Git) installed directly into your AI coding tool:
+
+1. **Agree before building:** clear small tasks run immediately; vague or high-risk requests ask 1–2 concise questions and compile a confirmed task card first.
+2. **Quota-lean, evidence-bound reviews:** checks bind to `HEAD + dirty-tree SHA-256` (editing a single line invalidates stale approval); small edits use `light` review, reusing valid test receipts and blocking only real P1/P2 defects.
+3. **Lossless cross-session & cross-AI handoff:** task scope, candidate digest, verified evidence, and cumulative budgets live in local state so a fresh window or another AI can claim and continue seamlessly.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/overview-en-dark.svg">
+    <img src="assets/brand/overview-en.svg" alt="auto-ship: requirements, snapshot-bound verification, and cross-AI handoff" width="96%">
+  </picture>
+</p>
+
+---
+
+## ⚡ 10-second install: copy this prompt to your AI
+
+No terminal memorization needed—send this block directly to **Claude Code, Codex, Grok Build (Cursor), or Antigravity**:
 
 ```text
 Please install auto-ship: https://github.com/DmiyDing/auto-ship
@@ -39,35 +60,34 @@ cursor, grok-build, or antigravity. Add --with-hooks for Claude Code.
 For Cursor / Grok Build, use the current project as --target and choose
 --mode both if needed. Run --dry-run first, then install; preserve other
 skills and unrelated configuration. Use --force only to refresh auto-ship.
-If this version is not yet on npm, clone the GitHub repository above and
-run node adapters/<host>/install.mjs; grok-build uses the cursor installer.
 Verify installation using runtime/core/bin/auto-ship.mjs --help from the
 installed directory, then startup --cwd <my-project> --request "Verify
 installation" --skip-shell-timing. For Claude Code, remind me to restart
 and confirm loading in /hooks. Report the install location and usage.
 ```
 
-The npm badge shows the published version. If beta.3 is not available, use the GitHub fallback in the prompt. See [SETUP.md](./SETUP.md) for full steps, installation paths, and uninstall instructions.
+See [SETUP.md](./SETUP.md) for full paths, verification, and uninstall instructions.
 
-## Developers: install with npx
+## 🛠️ Developers: one-line npx install
 
 ```sh
 npx @dmiyding/auto-ship install claude-code --with-hooks
 npx @dmiyding/auto-ship install codex
 npx @dmiyding/auto-ship install cursor --target . --mode both
+npx @dmiyding/auto-ship install grok-build --target .
 npx @dmiyding/auto-ship install antigravity
 ```
 
-For Grok Build, use `npx @dmiyding/auto-ship install grok-build --target .` (defaults to `--mode grok-build`). Every installer supports `--dry-run`; use `--force` to update an existing installation. For Cursor / Grok Build, `--target` is the project directory; for other hosts, it is the destination skill directory.
+Every installer supports `--dry-run`; pass `--force` to refresh only `auto-ship` without touching sibling skills. For Cursor / Grok Build, `--target` is the project directory; for other hosts, it is the destination skill directory.
 
-| Host | Install location / assurance boundary |
-| --- | --- |
-| Codex | `~/.agents/skills/auto-ship`; L2 state CLI, telemetry, and handoff |
-| Claude Code | `~/.claude/skills/auto-ship`; L3 with optional hooks loaded, otherwise L1 |
-| Cursor / Grok Build | Project `.agents/skills/auto-ship` and Desktop / TUI rules; L1 |
-| Antigravity | `~/.gemini/config/skills/auto-ship`; L1 instructions + CLI validation |
+| Host | Default location | Assurance boundary |
+| --- | --- | --- |
+| **Codex** | `~/.agents/skills/auto-ship` | **L2** state CLI, telemetry, and lossless handoff |
+| **Claude Code** | `~/.claude/skills/auto-ship` | **L3** task gates when optional hooks are loaded, otherwise **L1** |
+| **Grok Build / Cursor** | Project `.agents/skills/auto-ship` + rules | **L1** project rules + state CLI validation |
+| **Antigravity** | `~/.gemini/config/skills/auto-ship` | **L1** skill instructions + state CLI validation |
 
-## Three everyday usage prompts
+## 💬 How to use: 3 everyday prompts
 
 **Small change, quota-conscious review:**
 

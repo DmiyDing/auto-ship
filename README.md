@@ -1,35 +1,56 @@
-<p align="center"><strong>简体中文 · <a href="./README.en.md">English</a></strong></p>
+<div align="center">
+
+<p><strong>简体中文 · <a href="./README.en.md">English</a></strong></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-zh-dark.svg">
-  <img src="assets/brand/logo-zh.svg" alt="auto-ship — 把需求交给 AI，把交付交给协议" width="680">
+  <img src="assets/brand/logo-zh.svg" alt="auto-ship — 把需求交给 AI，把交付交给协议" width="520">
 </picture>
 
-[![CI](https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml/badge.svg)](https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml)
-[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Node](https://img.shields.io/badge/Node-%3E%3D20.11-339933.svg)](./package.json)
-[![npm](https://img.shields.io/npm/v/@dmiyding/auto-ship.svg)](https://www.npmjs.com/package/@dmiyding/auto-ship)
+<h3>让 AI 写代码不再「乱改、烧额度、换窗口就失忆」</h3>
 
-官网：[autoship.dingdada.dev](https://autoship.dingdada.dev/)
+<p>
+  <a href="https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml"><img src="https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+  <a href="./package.json"><img src="https://img.shields.io/badge/Node-%3E%3D20.11-339933.svg" alt="Node >= 20.11"></a>
+  <a href="https://www.npmjs.com/package/@dmiyding/auto-ship"><img src="https://img.shields.io/npm/v/@dmiyding/auto-ship.svg" alt="npm version"></a>
+</p>
 
-## 30 秒看懂
+<p>
+  <strong><a href="https://autoship.dingdada.dev/">🌐 官方网站</a></strong> &nbsp;·&nbsp;
+  <strong><a href="#-小白一键安装复制给你的-ai">⚡ 10 秒一键安装</a></strong> &nbsp;·&nbsp;
+  <strong><a href="#-装完怎么用3-句白话直接照抄">💬 装完怎么用</a></strong> &nbsp;·&nbsp;
+  <strong><a href="https://www.npmjs.com/package/@dmiyding/auto-ship">📦 npm</a></strong>
+</p>
 
-让 AI 写代码，最烦的常常不是写不出来，而是改着改着跑偏、反复审核烧额度、换个窗口又要从头解释。**auto-ship 是装进你的 AI 编程工具里的交付助手**，帮你管好三件事：
+<p><sub>永久免费 · MIT 开源 · 零运行时依赖 · 支持 <strong>Claude Code · Codex · Grok Build (Cursor) · Antigravity</strong></sub></p>
 
-1. **需求不乱改**：先记清楚要做什么、做到什么算完成；模糊需求只问关键的 1–2 个问题。
-2. **复审不打地鼠烧额度**：小改走快审，已有测试结果能复用就复用；只让真正影响功能、安全或交付的问题挡住完成。
-3. **换窗口、换 AI 不失忆**：留下任务、改动、测试结果和剩余额度的交接单，下一个 AI 核对后接着做。
+</div>
 
-纯 Node.js **>=20.11 + Git**，零运行时依赖。当前为 **v0.2.0-beta.3 公开预览**。
+---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/overview-zh-dark.svg">
-  <img src="assets/brand/overview-zh.svg" alt="auto-ship：需求确认、证据绑定与跨 AI 接力流程" width="100%">
-</picture>
+## 💡 30 秒看懂：它能帮你省什么心？
 
-## 小白一键安装：复制给你的 AI
+用 AI 写代码，最让人抓狂的往往不是写不出来，而是：**没问清就改坏十几个文件、复审反复挑小毛病烧干额度、上下文爆了换窗口立刻失忆**。
 
-把下面整段发给 Claude Code、Codex、Grok Build（Cursor）或 Antigravity：
+**`auto-ship` 是装进你现有 AI 编程工具里的「交付管家」**，只用纯 Node.js（>=20.11）+ Git，帮你盯死三件事：
+
+1. **先对焦，再动手（不乱改）**：清晰小需求直接开干；模糊或高风险需求只问 1–2 个选择题，编译成确认任务卡后再改代码。
+2. **省一半审核额度（不打地鼠）**：小改走 `light` 快审，测试与审核回执绑定 `HEAD + 文件指纹`（偷改一行自动作废旧通过），复用有效测试回执，只拦真实 Bug，不为措辞来回循环。
+3. **换窗口 / 换 AI 不失忆（无损接力）**：任务进度、改动指纹、已验回执与累计预算全部写入本地账本，换个新对话或换另一个 AI 发一句话立刻接着干。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/overview-zh-dark.svg">
+    <img src="assets/brand/overview-zh.svg" alt="auto-ship：需求确认、证据绑定与跨 AI 接力流程" width="96%">
+  </picture>
+</p>
+
+---
+
+## ⚡ 小白一键安装：复制给你的 AI
+
+不会命令行？把下面整段直接发给 **Claude Code、Codex、Grok Build（Cursor）或 Antigravity**，它会自动帮你检查环境并装好：
 
 ```text
 请帮我安装 auto-ship：https://github.com/DmiyDing/auto-ship
@@ -39,34 +60,33 @@ cursor、grok-build 或 antigravity。Claude Code 加 --with-hooks；
 Cursor / Grok Build 使用当前项目作为 --target，按需选择 --mode both。
 先 --dry-run 核对位置，再正式安装；保留其他技能和无关配置。
 已有安装仅对 auto-ship 自身用 --force 刷新。
-若 npm 尚未提供这个版本，从上述 GitHub 仓库克隆后运行对应
-node adapters/<host>/install.mjs；grok-build 使用 cursor 安装器。
 安装后用安装目录里的 runtime/core/bin/auto-ship.mjs --help 和
 startup --cwd <我的项目> --request "验证安装" --skip-shell-timing 验通。
 Claude Code 请提醒我重启并在 /hooks 确认加载。最后告诉我装在哪、如何使用。
 ```
 
-npm 版本以徽章为准；若尚未发布 beta.3，请使用提示词中的 GitHub 安装方式。完整步骤、安装位置与卸载见 [SETUP.md](./SETUP.md)。
+完整安装路径、验证与卸载说明见 [SETUP.md](./SETUP.md)。
 
-## 开发者：npx 一行安装
+## 🛠️ 开发者：npx 一行安装
 
 ```sh
 npx @dmiyding/auto-ship install claude-code --with-hooks
 npx @dmiyding/auto-ship install codex
 npx @dmiyding/auto-ship install cursor --target . --mode both
+npx @dmiyding/auto-ship install grok-build --target .
 npx @dmiyding/auto-ship install antigravity
 ```
 
-Grok Build 也可用 `npx @dmiyding/auto-ship install grok-build --target .`（默认 `--mode grok-build`）。所有安装器支持 `--dry-run`，已有安装用 `--force` 更新。Cursor 的 `--target` 是项目目录；其他宿主的 `--target` 是技能目的目录。
+所有安装器均支持 `--dry-run` 预览，更新时加 `--force` 仅刷新 `auto-ship` 自身、不触碰同级技能。Cursor / Grok Build 的 `--target` 为项目目录；其他宿主的 `--target` 为技能安装目录。
 
-| 宿主 | 安装位置 / 保障边界 |
-| --- | --- |
-| Codex | `~/.agents/skills/auto-ship`；L2 状态 CLI、遥测与接力 |
-| Claude Code | `~/.claude/skills/auto-ship`；加载可选 Hook 后 L3，否则 L1 |
-| Cursor / Grok Build | 项目 `.agents/skills/auto-ship` 与 Desktop / TUI 规则；L1 |
-| Antigravity | `~/.gemini/config/skills/auto-ship`；L1 指令 + CLI 校验 |
+| 宿主 | 默认安装位置 | 保障边界 |
+| --- | --- | --- |
+| **Codex** | `~/.agents/skills/auto-ship` | **L2** 状态 CLI、本地遥测与无损接力 |
+| **Claude Code** | `~/.claude/skills/auto-ship` | 加载可选 Hook 后 **L3** 门禁，否则 **L1** |
+| **Grok Build / Cursor** | 项目 `.agents/skills/auto-ship` 与规则文件 | **L1** 项目规则 + 状态 CLI 校验 |
+| **Antigravity** | `~/.gemini/config/skills/auto-ship` | **L1** 技能指令 + 状态 CLI 校验 |
 
-## 装完怎么用：三条日常提示词
+## 💬 装完怎么用：3 句白话直接照抄
 
 **小改，省额快审：**
 
