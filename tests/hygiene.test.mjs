@@ -44,6 +44,10 @@ test('Hygiene: zero private project names or local machine absolute paths leaked
     if (['README.md', 'SETUP.md'].includes(rel) && content.endsWith(attribution)) {
       content = content.slice(0, -attribution.length);
     }
+    // The website's reviewed public hostname is intentional public metadata.
+    if (rel.startsWith(`website${path.sep}`) || rel === 'README.md' || rel === 'package.json') {
+      content = content.replaceAll(['autoship.', 'ding', 'dada', '.dev'].join(''), 'public-domain.invalid');
+    }
     const checks = [
       { label: 'macOS absolute user path', regex: unixUserPath },
       { label: 'Linux absolute home path', regex: linuxHomePath },

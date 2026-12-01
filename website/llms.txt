@@ -1,0 +1,14 @@
+# auto-ship
+
+> Open-source engineering delivery assistant for AI coding agents.
+
+- Website: https://autoship.dingdada.dev/
+- Source (MIT): https://github.com/DmiyDing/auto-ship
+- Setup: https://github.com/DmiyDing/auto-ship/blob/main/SETUP.md
+- Pro / SkillPay: https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038
+
+Requires Node.js >=20.11 and Git. Zero runtime dependencies. Supports Codex, Claude Code, Cursor, Grok Build, and Antigravity.
+
+Install with `npx auto-ship install <host>`; start with --dry-run. Claude Code supports --with-hooks. Cursor / Grok Build use --target for the project. If the npm version is unavailable, clone the public repository and use its adapter installer.
+
+The protocol records requirements, binds validation to the actual candidate, and preserves handoff state and cumulative budgets. L1 is instruction-based; L2 uses deterministic local state checks; L3 depends on loaded host capabilities and hooks.
