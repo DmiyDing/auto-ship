@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "adapter": "cursor",
+  "sessionIdPrefix": "cursor",
+  "degradationLevel": "L1-cli-enforced",
+  "capabilities": {
+    "sessionIdentity": "host-session-context",
+    "telemetry": "none",
+    "autoHandoff": "manual",
+    "approvalInterception": "none",
+    "structuredQuestionUI": "markdown-options",
+    "toolHooks": false
+  },
+  "assuranceLayers": {
+    "skillInstructions": true,
+    "stateCliGate": true,
+    "hostInterception": "none"
+  },
+  "host": "Grok Build (formerly Cursor)"
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "adapter": "codex",
+  "sessionIdPrefix": "codex",
+  "degradationLevel": "L2-telemetry-and-handoff",
+  "capabilities": {
+    "sessionIdentity": "native-env",
+    "telemetry": "rollout-jsonl",
+    "autoHandoff": "native-spawn-or-manual",
+    "approvalInterception": "native-approval",
+    "structuredQuestionUI": "markdown-options",
+    "toolHooks": false
+  },
+  "assuranceLayers": {
+    "skillInstructions": true,
+    "stateCliGate": true,
+    "hostInterception": "partial-native-approval"
+  },
+  "notes": "Uses CODEX_THREAD_ID / CODEX_SESSION_ID and rollout JSONL with policy-configurable budget thresholds. Gracefully degrades to L1 manual continuation when telemetry or native successor spawning is unavailable."
+}

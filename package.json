@@ -1,0 +1,55 @@
+{
+  "name": "auto-ship",
+  "version": "0.2.0-beta.1",
+  "description": "Host-agnostic engineering delivery, digest-bound verification, and cross-session / cross-AI relay protocol for coding agents.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DmiyDing/auto-ship.git"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "bin": {
+    "auto-ship": "./core/bin/auto-ship.mjs"
+  },
+  "exports": {
+    ".": "./core/src/index.mjs"
+  },
+  "files": [
+    "core/",
+    "adapters/",
+    "docs/",
+    "examples/",
+    "README.md",
+    "SETUP.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "test:core": "node tests/run.mjs tests/core",
+    "test:integration": "node tests/run.mjs tests/integration",
+    "test:adapters": "node tests/run.mjs tests/adapters",
+    "test:hygiene": "node --test tests/hygiene.test.mjs"
+  },
+  "keywords": [
+    "coding-agent",
+    "agent-skills",
+    "engineering-delivery",
+    "handoff",
+    "relay",
+    "cross-host",
+    "git-workflow",
+    "codex",
+    "antigravity",
+    "zero-dependency"
+  ],
+  "homepage": "https://github.com/DmiyDing/auto-ship",
+  "bugs": {
+    "url": "https://github.com/DmiyDing/auto-ship/issues"
+  }
+}

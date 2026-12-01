@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "stateDir": ".auto-ship/tasks",
+  "delivery": {
+    "defaultGate": "pr",
+    "allowedExternalActions": ["patch", "push", "pr"]
+  },
+  "review": {
+    "requireForTier1": true,
+    "incrementalReReview": true
+  },
+  "checks": {
+    "quick": "npm run test:unit",
+    "full": "npm run build && npm test",
+    "e2e": "npm run test:e2e",
+    "serialGroups": [
+      ["build", "e2e"]
+    ]
+  },
+  "budgets": {
+    "maxAutoHops": 2,
+    "maxRequests": 50,
+    "maxSteps": 10,
+    "maxReviewAttempts": 2,
+    "maxMicroFixAttempts": 2,
+    "softContextTokens": 110000,
+    "hardContextTokens": 140000,
+    "softRequests": 50,
+    "hardRequests": 65
+  },
+  "prohibitions": [
+    "Never force-push or rewrite shared history",
+    "Never run E2E concurrently with build/check stages sharing artifacts or ports"
+  ]
+}

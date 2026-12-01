@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "stateDir": ".auto-ship/tasks",
+  "delivery": {
+    "defaultGate": "local-candidate",
+    "allowedExternalActions": ["patch"]
+  },
+  "review": {
+    "requireForTier1": true,
+    "incrementalReReview": true
+  },
+  "checks": {
+    "quick": "npm test",
+    "full": "npm test",
+    "e2e": null,
+    "serialGroups": []
+  },
+  "budgets": {
+    "maxAutoHops": 2,
+    "maxRequests": 60,
+    "maxSteps": 12,
+    "maxReviewAttempts": 3,
+    "maxMicroFixAttempts": 2,
+    "softContextTokens": 125000,
+    "hardContextTokens": 150000,
+    "softRequests": 60,
+    "hardRequests": 75
+  },
+  "prohibitions": [
+    "Do not modify files outside the agreed task brief scope",
+    "Do not push, merge, or publish without explicit authorization"
+  ]
+}

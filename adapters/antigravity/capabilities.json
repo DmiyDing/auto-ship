@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "adapter": "antigravity",
+  "sessionIdPrefix": "antigravity",
+  "degradationLevel": "L1-cli-enforced",
+  "capabilities": {
+    "sessionIdentity": "conversation-context",
+    "telemetry": "none",
+    "autoHandoff": "subagent-or-manual",
+    "approvalInterception": "native-approval",
+    "structuredQuestionUI": "native-choice-tool",
+    "toolHooks": false
+  },
+  "assuranceLayers": {
+    "skillInstructions": true,
+    "stateCliGate": true,
+    "hostInterception": "partial-native-approval"
+  },
+  "notes": "Uses Antigravity conversation IDs (`antigravity:<id>`), native choice UI (`ask_question`), and subagent/manual handoff on top of the core CLI gate. Honestly declares L1 because Antigravity does not expose a local token-telemetry feed or bundled PreToolUse hook to standalone skills."
+}

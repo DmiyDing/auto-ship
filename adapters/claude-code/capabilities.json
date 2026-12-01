@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "adapter": "claude-code",
+  "sessionIdPrefix": "claude-code",
+  "degradationLevel": "L1-cli-enforced",
+  "capabilities": {
+    "sessionIdentity": "host-session-context",
+    "telemetry": "none",
+    "autoHandoff": "manual",
+    "approvalInterception": "none",
+    "structuredQuestionUI": "markdown-options",
+    "toolHooks": false
+  },
+  "assuranceLayers": {
+    "skillInstructions": true,
+    "stateCliGate": true,
+    "hostInterception": "none"
+  },
+  "withHooks": {
+    "degradationLevel": "L3-hook-enforced",
+    "events": [
+      "PreToolUse",
+      "Stop"
+    ],
+    "scope": "Current checkout and exact claude-code:<session_id> owner only; hooks must be registered and loaded."
+  }
+}
