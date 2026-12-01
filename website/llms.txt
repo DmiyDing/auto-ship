@@ -1,13 +1,60 @@
 # auto-ship
 
-> Open-source engineering delivery assistant for AI coding agents.
+> Forever free MIT open-source engineering delivery assistant. 零运行时依赖、永久免费 MIT 开源。
 
-- Website: https://autoship.dingdada.dev/
-- Source (MIT): https://github.com/DmiyDing/auto-ship
-- Setup: https://github.com/DmiyDing/auto-ship/blob/main/SETUP.md
+Package: @dmiyding/auto-ship
+Requires: Node.js >= 20.11 and Git. Platforms: macOS, Linux, Windows.
+Four host families: Claude Code, Codex, Cursor / Grok Build, Antigravity.
 
-Requires Node.js >=20.11 and Git. Zero runtime dependencies. Supports Codex, Claude Code, Cursor, Grok Build, and Antigravity.
+## Installation
 
-Install with `npx @dmiyding/auto-ship install <host>`; start with --dry-run. Claude Code supports --with-hooks. Cursor / Grok Build use --target for the project. If the npm version is unavailable, clone the public repository and use its adapter installer.
+Add --dry-run first to inspect the destination. Use --force only to refresh auto-ship. Cursor / Grok Build --target is the project path. Restart Claude Code and verify /hooks after installing hooks.
 
-The protocol records requirements, binds validation to the actual candidate, and preserves handoff state and cumulative budgets. L1 is instruction-based; L2 uses deterministic local state checks; L3 depends on loaded host capabilities and hooks.
+```sh
+npx @dmiyding/auto-ship install codex
+npx @dmiyding/auto-ship install claude-code --with-hooks
+npx @dmiyding/auto-ship install cursor --target . --mode both
+npx @dmiyding/auto-ship install grok-build --target .
+npx @dmiyding/auto-ship install antigravity
+```
+
+## Assurance boundaries
+
+- L1: skill and project-rule instructions depend on the AI following them. Cursor / Grok Build and Antigravity do not claim L3 interception.
+- L2: deterministic local CLI checks for strict JSON, CAS revision, confirmed briefs, HEAD + dirty-tree digest, stale review invalidation, monotonic budgets and atomic handoff claims. Codex adds telemetry and handoff support when available.
+- L3: depends on actual loaded host capabilities. Optional Claude Code hooks gate matching tasks and sessions with unconfirmed briefs or unknown effects. They are not a full sandbox and do not prove evidence authenticity.
+
+## Core FAQ
+
+### Is auto-ship free?
+Yes. It is forever free under the MIT license. The npm package is @dmiyding/auto-ship. It has zero runtime dependencies and requires Node.js >= 20.11 and Git.
+
+### Which coding tools are supported?
+Four host families: Claude Code, Codex, Cursor / Grok Build and Antigravity. Grok Build shares the Cursor adapter and has its own rules mode.
+
+### What do L1, L2 and L3 guarantee?
+L1 relies on the AI following instructions. L2 provides deterministic local state CLI checks. L3 depends on loaded host capabilities. Optional Claude Code hooks gate matching tasks and sessions when loaded; they are not a complete sandbox.
+
+### Does review always save 50%?
+No. Reusing valid receipts for the same candidate and using one light / standard review can reduce duplicate work. Going from two review requests to one is a 50% reduction in review requests; actual tokens and costs vary.
+
+### Can I preserve evidence across sessions?
+Stop writes, sync HEAD + digest, create the resume pack and prepare handoff. The successor verifies the candidate and claims ownership atomically. Budgets remain cumulative. Use relay export / import across machines.
+
+## Official pages and guides
+
+- [首页](https://autoship.dingdada.dev/)
+- [Claude Code 如何用 L3 Hook 拦截任务并防止假完成？](https://autoship.dingdada.dev/guides/claude-code-hooks-delivery/)
+- [Codex 如何跨窗口、跨 AI 无损接力，并减少 50% 审核请求？](https://autoship.dingdada.dev/guides/codex-cross-session-handoff/)
+- [Grok Build / Cursor 如何用项目规则与本地 Git 状态机交付？](https://autoship.dingdada.dev/guides/grok-build-cursor-workflow/)
+- [Home](https://autoship.dingdada.dev/en/)
+- [How do Claude Code L3 hooks gate tasks and prevent false completion?](https://autoship.dingdada.dev/en/guides/claude-code-hooks-delivery/)
+- [How can Codex hand off across AI sessions and cut review requests by 50%?](https://autoship.dingdada.dev/en/guides/codex-cross-session-handoff/)
+- [How do Grok Build / Cursor use project rules and a local Git delivery state machine?](https://autoship.dingdada.dev/en/guides/grok-build-cursor-workflow/)
+
+## Source and protocol
+
+- [Source and MIT license](https://github.com/DmiyDing/auto-ship)
+- [Setup](https://github.com/DmiyDing/auto-ship/blob/main/SETUP.md)
+- [State and delivery](https://github.com/DmiyDing/auto-ship/blob/main/docs/020-state-and-delivery.md)
+- [Relay handoff](https://github.com/DmiyDing/auto-ship/blob/main/docs/030-relay-handoff.md)

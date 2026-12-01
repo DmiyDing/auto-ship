@@ -36,7 +36,10 @@
     "test:core": "node tests/run.mjs tests/core",
     "test:integration": "node tests/run.mjs tests/integration",
     "test:adapters": "node tests/run.mjs tests/adapters",
-    "test:hygiene": "node --test tests/hygiene.test.mjs"
+    "test:hygiene": "node --test tests/hygiene.test.mjs",
+    "build:site": "node website/build.mjs",
+    "test:site": "node --test tests/website.test.mjs",
+    "test:site:responsive": "node website/check-responsive.mjs"
   },
   "keywords": [
     "coding-agent",

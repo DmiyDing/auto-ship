@@ -1,6 +1,7 @@
-document.querySelector('#copy').addEventListener('click', async () => {
-  const text = document.querySelector('#install-prompt').textContent;
+const button = document.querySelector('#copy');
+button?.addEventListener('click', async () => {
+  const prompt = document.querySelector('#install-prompt');
   const status = document.querySelector('#copy-status');
-  try { await navigator.clipboard.writeText(text); status.textContent = '已复制，把提示词发给你的 AI 即可。'; }
-  catch { const range = document.createRange(); range.selectNodeContents(document.querySelector('#install-prompt')); const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range); status.textContent = '请按 Ctrl+C / ⌘C 复制已选中的提示词。'; }
+  try { await navigator.clipboard.writeText(prompt.textContent); status.textContent = button.dataset.copied; }
+  catch { const range = document.createRange(); range.selectNodeContents(prompt); const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range); status.textContent = button.dataset.fallback; }
 });
