@@ -2,10 +2,12 @@
 
 <p><strong><a href="./README.md">简体中文</a> · English</strong></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-en-dark.svg">
-  <img src="assets/brand/logo-en.svg" alt="auto-ship — Give AI the task. Let the protocol handle delivery." width="520">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-en-dark.svg">
+    <img src="assets/brand/logo-en.svg" alt="auto-ship — Spend fewer tokens. Let AI relay until it ships." width="360">
+  </picture>
+</p>
 
 <h3>Spend fewer tokens. Let AI relay until it ships.</h3>
 

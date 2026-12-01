@@ -2,10 +2,12 @@
 
 <p><strong>简体中文 · <a href="./README.en.md">English</a></strong></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-zh-dark.svg">
-  <img src="assets/brand/logo-zh.svg" alt="auto-ship — 把需求交给 AI，把交付交给协议" width="520">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-zh-dark.svg">
+    <img src="assets/brand/logo-zh.svg" alt="auto-ship — 用更少的 Token，让 AI 持续接力拿到大结果" width="360">
+  </picture>
+</p>
 
 <h3>用更少的 Token，让 AI 持续接力拿到大结果</h3>
 
