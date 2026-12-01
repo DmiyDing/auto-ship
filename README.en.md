@@ -7,7 +7,7 @@
   <img src="assets/brand/logo-en.svg" alt="auto-ship — Give AI the task. Let the protocol handle delivery." width="520">
 </picture>
 
-<h3>Stop fighting scope drift, review whack-a-mole, and context amnesia</h3>
+<h3>Spend fewer tokens. Let AI relay until it ships.</h3>
 
 <p>
   <a href="https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml"><img src="https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -89,31 +89,29 @@ Every installer supports `--dry-run`; pass `--force` to refresh only `auto-ship`
 
 ## 💬 How to use: 3 everyday prompts
 
-**Small change, quota-conscious review:**
+No CLI flags to memorize—just describe what you want in plain language and prefix it with `Use auto-ship`:
+
+**1. Build a complete website from scratch:**
 
 ```text
-Use auto-ship to change this button label to "Save". If assessed as a
-small, low-risk change, use light review, reuse valid test receipts, and
-perform one small-context diff review. Only real P1/P2 defects block.
+Use auto-ship to build a kids' English learning website with audio flashcards
+and illustrations. Ask me 1–2 quick questions to align first, then build it
+and verify everything opens cleanly.
 ```
 
-**Build a feature and open a PR:**
+**2. Quick polish while saving tokens:**
 
 ```text
-Use auto-ship to implement this feature: [requirements]. Define scope and
-acceptance criteria first, implement it, run project checks, review by
-risk tier, and reuse valid receipts. Open a PR after the checks pass.
-Do not merge or deploy automatically. Return the PR URL and status banner.
+Use auto-ship to make the homepage button larger, warm up the color palette,
+and fix typos. Treat this as a small tweak—keep review lightweight and save tokens.
 ```
 
-**Save progress and hand off when quota runs low:**
+**3. Switch windows or AI tools without starting over:**
 
 ```text
-Use auto-ship to save progress and stop writing. Record the task,
-candidate, verification evidence, unfinished actions, and cumulative
-budget. Generate a handoff pack and a continuation prompt of at most
-six lines for a new window or another AI to verify and claim.
-Do not reset request counts or review attempts.
+This chat is almost out of quota. Use auto-ship to save all progress and give
+me a short handoff prompt so I can open a fresh window (or another AI) and
+finish the rest.
 ```
 
 Actual CLI `displayBanner` format (counts vary by task):
