@@ -10,7 +10,7 @@
 [![Node](https://img.shields.io/badge/Node-%3E%3D20.11-339933.svg)](./package.json)
 [![npm](https://img.shields.io/npm/v/@dmiyding/auto-ship.svg)](https://www.npmjs.com/package/@dmiyding/auto-ship)
 
-官网：[autoship.dingdada.dev](https://autoship.dingdada.dev/) · [SkillPay 完整版（¥9.9 买断）](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038)
+官网：[autoship.dingdada.dev](https://autoship.dingdada.dev/)
 
 ## 30 秒看懂
 
@@ -153,23 +153,10 @@ node core/bin/auto-ship.mjs --help
 3. [020 State and Delivery](./docs/020-state-and-delivery.md) — 状态机、CAS/`revision`、候选摘要、`deliveryGate` 与外部效果
 4. [030 Relay Handoff](./docs/030-relay-handoff.md) — 跨会话/跨 AI 接力协议、硬链接并发锁、预算继承与防劫持
 5. [040 Adapters and Policy](./docs/040-adapters-and-policy.md) — Repo Policy 契约、能力声明、降级等级与共存安装
-6. [050 Open Core and Extensions](./docs/050-open-core-and-extensions.md) — Open Core / Pro 商业分层与插件接口契约（Cloud Relay / L3 Hook / Template Pack）
+6. [050 Extension Contracts](./docs/050-open-core-and-extensions.md) — 扩展接口契约（RelayTransport / L3 Hook / Template Pack）
 
 其他仓库文档：[SETUP.md](./SETUP.md) · [CONTRIBUTING.md](./CONTRIBUTING.md) · [SECURITY.md](./SECURITY.md) · [CHANGELOG.md](./CHANGELOG.md)
 
----
-
-## Open-Core vs 完整开箱版（SkillPay）
-
-核心引擎、四端基础适配与 `pack-policy apply` 契约永久 MIT 开源。
-
-| 能力 | Open-Core（本仓库） | 完整开箱版（SkillPay） |
-| --- | --- | --- |
-| 核心引擎与开放契约 | 完整状态机、CLI 与 `pack-policy apply` 契约，永久 MIT | 基于相同开放核心扩展 |
-| 宿主适配 | Codex、Claude Code、Grok Build / Cursor、Antigravity 四端基础适配 | 国内多宿主单包自适应，含 Qoder / WorkBuddy / OpenClaw |
-| 技术栈策略 | 开放策略契约与基础示例 | 6 套生产级技术栈策略包 |
-| Hook 与工程指南 | 开源参考实现与基础文档 | 生产级 L3 Hook 套件、实战工程剧本与中文快速上手 |
-
-[前往 SkillPay 购买完整开箱版](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038)：**早鸟 ¥9.9 买断，无试用**。核心引擎 MIT 开源，可先验货。
+永久免费，采用 [MIT 许可证](./LICENSE)。
 
 Battle-tested in [Botogether](https://dmiyding.github.io/botogether/)

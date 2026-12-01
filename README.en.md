@@ -10,7 +10,7 @@
 [![Node](https://img.shields.io/badge/Node-%3E%3D20.11-339933.svg)](./package.json)
 [![npm](https://img.shields.io/npm/v/@dmiyding/auto-ship.svg)](https://www.npmjs.com/package/@dmiyding/auto-ship)
 
-Website: [autoship.dingdada.dev](https://autoship.dingdada.dev/) · [SkillPay full edition (¥9.9 one-time purchase)](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038)
+Website: [autoship.dingdada.dev](https://autoship.dingdada.dev/)
 
 ## Understand it in 30 seconds
 
@@ -158,19 +158,8 @@ Each numbered document builds on concepts introduced earlier:
 3. [020 State and Delivery](./docs/020-state-and-delivery.md) — state machine, CAS/`revision`, candidate digest, delivery gates, external effects
 4. [030 Relay Handoff](./docs/030-relay-handoff.md) — cross-session / cross-AI handoff, hard-link locks, budget inheritance, anti-hijacking
 5. [040 Adapters and Policy](./docs/040-adapters-and-policy.md) — repository policy, capability declarations, assurance levels, coexistence
-6. [050 Open Core and Extensions](./docs/050-open-core-and-extensions.md) — Open-Core / Pro boundaries and extension contracts (Cloud Relay / L3 Hook / Template Pack)
+6. [050 Extension Contracts](./docs/050-open-core-and-extensions.md) — Extension contracts (RelayTransport / L3 Hook / Template Pack)
 
 More: [SETUP.md](./SETUP.md) · [CONTRIBUTING.md](./CONTRIBUTING.md) · [SECURITY.md](./SECURITY.md) · [CHANGELOG.md](./CHANGELOG.md)
 
-## Open-Core vs full edition (SkillPay)
-
-The core engine, basic adapters for four host families, and the `pack-policy apply` contract remain MIT open source.
-
-| Capability | Open-Core (this repository) | Full edition (SkillPay) |
-| --- | --- | --- |
-| Core engine and open contracts | Complete state machine, CLI, and `pack-policy apply` contract under MIT | Extends the same open core |
-| Host adapters | Basic Codex, Claude Code, Grok Build / Cursor, and Antigravity adapters | Single multi-host package, including Qoder / WorkBuddy / OpenClaw |
-| Stack policies | Open policy contract and basic examples | Six production-oriented technology-stack policy packs |
-| Hooks and guides | Open reference implementations and basic documentation | Production-oriented L3 hook suite, practical engineering playbooks, Chinese quickstart |
-
-[Buy the full edition on SkillPay](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038): **early-bird ¥9.9, one-time purchase**. The MIT core is available to inspect before buying. L3 interception depends on host support and loaded hooks.
+Free and open source under the [MIT license](./LICENSE).
