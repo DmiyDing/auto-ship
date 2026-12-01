@@ -11,6 +11,18 @@ cd auto-ship
 
 ## 1. 选择宿主安装
 
+可直接通过 npm 安装，无需克隆仓库：
+
+```sh
+npx @dmiyding/auto-ship install codex
+npx @dmiyding/auto-ship install claude-code --with-hooks
+npx @dmiyding/auto-ship install cursor --target <target-repo> --mode both
+npx @dmiyding/auto-ship install grok-build --target <target-repo>
+npx @dmiyding/auto-ship install antigravity
+```
+
+npm 可用版本以 [npm 徽章](https://img.shields.io/npm/v/@dmiyding/auto-ship.svg)为准；若尚未发布 beta.3，可使用下方源码安装方式。
+
 以下命令在 auto-ship 仓库根目录执行，`<target-repo>` 替换为你的项目目录。均可追加 `--dry-run` 预览；安装器保护其他技能与无关规则，已有 auto-ship 安装需显式 `--force` 更新。
 
 | 宿主 | 保障等级与安装位置 | 一行安装命令 |

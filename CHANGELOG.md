@@ -4,6 +4,14 @@ All notable changes to `auto-ship` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0-beta.3] - 2026-12-01
+
+### Changed
+
+- Rename the npm package to `@dmiyding/auto-ship` and update the [npm badge](https://img.shields.io/npm/v/@dmiyding/auto-ship.svg) and installation commands to `npx @dmiyding/auto-ship install <host>`.
+- Normalize npm repository and executable metadata.
+- Document the live [SkillPay complete package](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038): early-bird ¥9.9 one-time purchase, no trial; the MIT open-source core can be inspected first.
+
 ## [0.2.0-beta.2] - 2026-12-01
 
 ### Added

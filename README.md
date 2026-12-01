@@ -6,7 +6,7 @@
 [![CI](https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml/badge.svg)](https://github.com/DmiyDing/auto-ship/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/Node-%3E%3D20.11-339933.svg)](./package.json)
-[![npm](https://img.shields.io/npm/v/auto-ship.svg)](https://www.npmjs.com/package/auto-ship)
+[![npm](https://img.shields.io/npm/v/@dmiyding/auto-ship.svg)](https://www.npmjs.com/package/@dmiyding/auto-ship)
 
 官网：[autoship.dingdada.dev](https://autoship.dingdada.dev/) · [SkillPay Pro](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038)
 
@@ -18,7 +18,7 @@
 2. **复审不打地鼠烧额度**：小改走快审，已有测试结果能复用就复用；只让真正影响功能、安全或交付的问题挡住完成。
 3. **换窗口、换 AI 不失忆**：留下任务、改动、测试结果和剩余额度的交接单，下一个 AI 核对后接着做。
 
-纯 Node.js **>=20.11 + Git**，零运行时依赖。当前为 **v0.2.0-beta.2 公开预览**。
+纯 Node.js **>=20.11 + Git**，零运行时依赖。当前为 **v0.2.0-beta.3 公开预览**。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/overview-zh-dark.svg">
@@ -32,7 +32,7 @@
 ```text
 请帮我安装 auto-ship：https://github.com/DmiyDing/auto-ship
 先识别你当前的宿主并检查 Node.js >=20.11 和 Git。
-使用 npx auto-ship install <host> 安装，host 选 codex、claude-code、
+使用 npx @dmiyding/auto-ship install <host> 安装，host 选 codex、claude-code、
 cursor、grok-build 或 antigravity。Claude Code 加 --with-hooks；
 Cursor / Grok Build 使用当前项目作为 --target，按需选择 --mode both。
 先 --dry-run 核对位置，再正式安装；保留其他技能和无关配置。
@@ -44,18 +44,18 @@ startup --cwd <我的项目> --request "验证安装" --skip-shell-timing 验通
 Claude Code 请提醒我重启并在 /hooks 确认加载。最后告诉我装在哪、如何使用。
 ```
 
-npm 版本以徽章为准；若尚未发布 beta.2，请使用提示词中的 GitHub 安装方式。完整步骤、安装位置与卸载见 [SETUP.md](./SETUP.md)。
+npm 版本以徽章为准；若尚未发布 beta.3，请使用提示词中的 GitHub 安装方式。完整步骤、安装位置与卸载见 [SETUP.md](./SETUP.md)。
 
 ## 开发者：npx 一行安装
 
 ```sh
-npx auto-ship install claude-code --with-hooks
-npx auto-ship install codex
-npx auto-ship install cursor --target . --mode both
-npx auto-ship install antigravity
+npx @dmiyding/auto-ship install claude-code --with-hooks
+npx @dmiyding/auto-ship install codex
+npx @dmiyding/auto-ship install cursor --target . --mode both
+npx @dmiyding/auto-ship install antigravity
 ```
 
-Grok Build 也可用 `npx auto-ship install grok-build --target .`（默认 `--mode grok-build`）。所有安装器支持 `--dry-run`，已有安装用 `--force` 更新。Cursor 的 `--target` 是项目目录；其他宿主的 `--target` 是技能目的目录。
+Grok Build 也可用 `npx @dmiyding/auto-ship install grok-build --target .`（默认 `--mode grok-build`）。所有安装器支持 `--dry-run`，已有安装用 `--force` 更新。Cursor 的 `--target` 是项目目录；其他宿主的 `--target` 是技能目的目录。
 
 | 宿主 | 安装位置 / 保障边界 |
 | --- | --- |
@@ -157,17 +157,17 @@ node core/bin/auto-ship.mjs --help
 
 ---
 
-## Open-Core vs Pro
+## Open-Core vs 完整开箱版（SkillPay）
 
 核心引擎、四端基础适配与 `pack-policy apply` 契约永久 MIT 开源。
 
-| 能力 | Open-Core（本仓库） | Pro 商业打包版 |
+| 能力 | Open-Core（本仓库） | 完整开箱版（SkillPay） |
 | --- | --- | --- |
 | 核心引擎与开放契约 | 完整状态机、CLI 与 `pack-policy apply` 契约，永久 MIT | 基于相同开放核心扩展 |
 | 宿主适配 | Codex、Claude Code、Grok Build / Cursor、Antigravity 四端基础适配 | 国内多宿主单包自适应，含 Qoder / WorkBuddy / OpenClaw |
 | 技术栈策略 | 开放策略契约与基础示例 | 6 套生产级技术栈策略包 |
 | Hook 与工程指南 | 开源参考实现与基础文档 | 生产级 L3 Hook 套件、实战工程剧本与中文快速上手 |
 
-[前往 SkillPay 查看 Pro](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038)。
+[前往 SkillPay 购买完整开箱版](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038)：**早鸟 ¥9.9 买断，无试用**。核心引擎 MIT 开源，可先验货。
 
 Battle-tested in [Botogether](https://dmiyding.github.io/botogether/)
