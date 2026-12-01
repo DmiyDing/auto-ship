@@ -6,7 +6,9 @@ import test from 'node:test';
 import { buildSite, routes, origin } from '../website/build.mjs';
 import { copy, guides } from '../website/content.mjs';
 const source = path.resolve('website');
-const htmlAt = (out,r) => fs.readFileSync(path.join(out,r,'index.html'),'utf8');
+// Git may check text out with CRLF on Windows; compare semantic text consistently.
+const readText = file => fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');
+const htmlAt = (out,r) => readText(path.join(out,r,'index.html'));
 
 test('Website builds eight reproducible pages with reciprocal languages, canonical and social metadata',()=>{
  const out=fs.mkdtempSync(path.join(os.tmpdir(),'auto-ship-site-'));
@@ -50,7 +52,7 @@ test('Website builds eight reproducible pages with reciprocal languages, canonic
     assert.ok(targetHtml.includes(`href="${origin}${r}"`),`Missing reciprocal alternate ${r} -> ${target}`);
    }
   }
-  for(const file of ['sitemap.xml','llms.txt']) assert.equal(fs.readFileSync(path.join(out,file),'utf8'),fs.readFileSync(path.join(source,file),'utf8'));
+  for(const file of ['sitemap.xml','llms.txt']) assert.equal(readText(path.join(out,file)),readText(path.join(source,file)));
  } finally {fs.rmSync(out,{recursive:true,force:true});}
 });
 
