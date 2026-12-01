@@ -8,6 +8,8 @@
 [![Node](https://img.shields.io/badge/Node-%3E%3D20.11-339933.svg)](./package.json)
 [![npm](https://img.shields.io/npm/v/auto-ship.svg)](https://www.npmjs.com/package/auto-ship)
 
+官网：[autoship.dingdada.dev](https://autoship.dingdada.dev/) · [SkillPay Pro](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038)
+
 ## 30 秒看懂
 
 让 AI 写代码，最烦的常常不是写不出来，而是改着改着跑偏、反复审核烧额度、换个窗口又要从头解释。**auto-ship 是装进你的 AI 编程工具里的交付助手**，帮你管好三件事：
@@ -166,6 +168,6 @@ node core/bin/auto-ship.mjs --help
 | 技术栈策略 | 开放策略契约与基础示例 | 6 套生产级技术栈策略包 |
 | Hook 与工程指南 | 开源参考实现与基础文档 | 生产级 L3 Hook 套件、实战工程剧本与中文快速上手 |
 
-Pro 的 SkillPay 链接待上架后补充。
+[前往 SkillPay 查看 Pro](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038)。
 
 Battle-tested in [Botogether](https://dmiyding.github.io/botogether/)
