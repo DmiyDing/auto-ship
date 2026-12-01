@@ -45,7 +45,7 @@ test('Hygiene: zero private project names or local machine absolute paths leaked
       content = content.slice(0, -attribution.length);
     }
     // The website's reviewed public hostname is intentional public metadata.
-    if (rel.startsWith(`website${path.sep}`) || rel === 'README.md' || rel === 'package.json') {
+    if (rel.startsWith(`website${path.sep}`) || ['README.md', 'README.en.md'].includes(rel) || rel === 'package.json') {
       content = content.replaceAll(['autoship.', 'ding', 'dada', '.dev'].join(''), 'public-domain.invalid');
     }
     const checks = [

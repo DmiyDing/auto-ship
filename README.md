@@ -1,3 +1,5 @@
+<p align="center"><strong>简体中文 · <a href="./README.en.md">English</a></strong></p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-zh-dark.svg">
   <img src="assets/brand/logo-zh.svg" alt="auto-ship — 把需求交给 AI，把交付交给协议" width="680">
@@ -8,7 +10,7 @@
 [![Node](https://img.shields.io/badge/Node-%3E%3D20.11-339933.svg)](./package.json)
 [![npm](https://img.shields.io/npm/v/@dmiyding/auto-ship.svg)](https://www.npmjs.com/package/@dmiyding/auto-ship)
 
-官网：[autoship.dingdada.dev](https://autoship.dingdada.dev/) · [SkillPay Pro](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038)
+官网：[autoship.dingdada.dev](https://autoship.dingdada.dev/) · [SkillPay 完整版（¥9.9 买断）](https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&merchantId=2088412467029038)
 
 ## 30 秒看懂
 

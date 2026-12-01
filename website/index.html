@@ -7,12 +7,12 @@
 <meta property="og:description" content="需求不跑偏，审核有证据，换 AI 不失忆。"><meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="/style.css"></head><body>
 <header><a href="/" aria-label="auto-ship 首页"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/logo-zh-dark.svg"><img src="/assets/logo-zh.svg" width="356" height="88" alt="auto-ship"></picture></a><nav aria-label="主导航"><a href="#install">安装</a><a href="https://github.com/DmiyDing/auto-ship">GitHub ↗</a></nav></header>
-<main><section class="hero"><p class="eyebrow">OPEN SOURCE · ZERO DEPENDENCIES</p><h1>把需求交给 AI，<br>把交付交给协议。</h1><p class="lead">需求不跑偏，审核有证据，换 AI 不失忆。<br>把 auto-ship 装进你的 AI 编程工具，让每一步都有交代。</p><div class="actions"><a class="button primary" href="#install">复制提示词，一键安装 ↓</a><a class="button" href="https://github.com/DmiyDing/auto-ship">查看开源项目 ↗</a></div><p class="muted">MIT 开源核心 · Node.js ≥20.11 + Git · v0.2.0-beta.2 公开预览</p></section>
+<main><section class="hero"><p class="eyebrow">OPEN SOURCE · ZERO DEPENDENCIES</p><h1>把需求交给 AI，<br>把交付交给协议。</h1><p class="lead">需求不跑偏，审核有证据，换 AI 不失忆。<br>把 auto-ship 装进你的 AI 编程工具，让每一步都有交代。</p><div class="actions"><a class="button primary" href="#install">复制提示词，一键安装 ↓</a><a class="button" href="https://github.com/DmiyDing/auto-ship">查看开源项目 ↗</a></div><p class="muted">MIT 开源核心 · Node.js ≥20.11 + Git · v0.2.0-beta.3 公开预览</p></section>
 <section aria-label="如何工作" class="overview"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/overview-zh-dark.svg"><img src="/assets/overview-zh.svg" width="1200" height="640" alt="auto-ship 官方品牌 v4：需求确认、证据绑定与跨 AI 接力流程"></picture></section>
 <section class="features"><article><span>01 / 需求</span><h2>先说清，再开工</h2><p>记录目标和验收标准；小改直接做，模糊需求只问关键问题。</p></article><article><span>02 / 核验</span><h2>审核省额，有据可查</h2><p>检查绑定实际改动，小改走轻量审核；只让真正影响交付的问题阻断。</p></article><article><span>03 / 接力</span><h2>换窗口，也接得上</h2><p>保留任务、检查和剩余额度，下一个 AI 核对后继续推进。</p></article></section>
 <section id="install"><p class="eyebrow">GET STARTED</p><h2>小白一键安装</h2><p>把下面整段复制给 Claude Code、Codex、Cursor / Grok Build 或 Antigravity。</p><button id="copy" type="button">复制安装提示词</button><p id="copy-status" role="status" aria-live="polite"></p><pre id="install-prompt" tabindex="0">请帮我安装 auto-ship：https://github.com/DmiyDing/auto-ship
 先识别你当前的宿主并检查 Node.js &gt;=20.11 和 Git。
-使用 npx auto-ship install &lt;host&gt; 安装，host 选 codex、claude-code、
+使用 npx @dmiyding/auto-ship install &lt;host&gt; 安装，host 选 codex、claude-code、
 cursor、grok-build 或 antigravity。Claude Code 加 --with-hooks；
 Cursor / Grok Build 使用当前项目作为 --target，按需选择 --mode both。
 先 --dry-run 核对位置，再正式安装；保留其他技能和无关配置。
@@ -21,10 +21,10 @@ Cursor / Grok Build 使用当前项目作为 --target，按需选择 --mode both
 node adapters/&lt;host&gt;/install.mjs；grok-build 使用 cursor 安装器。
 安装后用安装目录里的 runtime/core/bin/auto-ship.mjs --help 和
 startup --cwd &lt;我的项目&gt; --request &quot;验证安装&quot; --skip-shell-timing 验通。
-Claude Code 请提醒我重启并在 /hooks 确认加载。最后告诉我装在哪、如何使用。</pre><h3>开发者：npx 安装</h3><pre tabindex="0"><code>npx auto-ship install codex
-npx auto-ship install claude-code --with-hooks
-npx auto-ship install cursor --target . --mode both
-npx auto-ship install grok-build --target .
-npx auto-ship install antigravity</code></pre><p class="muted">先加 <code>--dry-run</code> 核对位置，已有安装用 <code>--force</code> 更新。npm 版本以实际发布为准；若版本尚不可用，按提示词从 GitHub 安装。</p><a href="https://github.com/DmiyDing/auto-ship/blob/main/SETUP.md">完整安装、验证与卸载说明 ↗</a></section>
-<section class="pro"><div><p class="eyebrow">OPEN CORE + PRO</p><h2>从开源核心，到实战交付</h2><p>核心引擎与基础适配器永久免费开源。Pro 提供多宿主打包、技术栈策略、Hook 套件与中文实战指南。</p></div><a class="button primary" href="https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&amp;merchantId=2088412467029038">前往 SkillPay 查看 Pro ↗</a></section>
+Claude Code 请提醒我重启并在 /hooks 确认加载。最后告诉我装在哪、如何使用。</pre><h3>开发者：npx 安装</h3><pre tabindex="0"><code>npx @dmiyding/auto-ship install codex
+npx @dmiyding/auto-ship install claude-code --with-hooks
+npx @dmiyding/auto-ship install cursor --target . --mode both
+npx @dmiyding/auto-ship install grok-build --target .
+npx @dmiyding/auto-ship install antigravity</code></pre><p class="muted">先加 <code>--dry-run</code> 核对位置，已有安装用 <code>--force</code> 更新。npm 版本以实际发布为准；若版本尚不可用，按提示词从 GitHub 安装。</p><a href="https://github.com/DmiyDing/auto-ship/blob/main/SETUP.md">完整安装、验证与卸载说明 ↗</a></section>
+<section class="pro"><div><p class="eyebrow">OPEN CORE + FULL EDITION</p><h2>从开源核心，到实战交付</h2><p>核心引擎与基础适配器永久免费开源。SkillPay 完整版提供多宿主打包、6 套技术栈策略、Hook 套件与中文实战指南，¥9.9 买断。</p></div><a class="button primary" href="https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&amp;merchantId=2088412467029038">SkillPay 完整版（¥9.9 买断） ↗</a></section>
 </main><footer><span>auto-ship · 按点推进 · 轻量续跑 · 快照核验</span><a href="https://github.com/DmiyDing/auto-ship">GitHub</a><a href="https://skillpay.alipay.com/shelf/product?productId=P0806000215876740&amp;merchantId=2088412467029038">SkillPay</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a></footer><script src="/app.js" defer></script></body></html>
